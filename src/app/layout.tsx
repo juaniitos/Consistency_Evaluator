@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Link from "next/link";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -23,11 +24,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="min-h-screen flex flex-col">
+          <nav className="bg-white shadow-sm p-4">
+            <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between">
+              <div className="text-lg font-semibold">Banco Guayaquil - Sistema de Auditoría Visual</div>
+              <div className="flex space-x-6">
+                <Link href="/" className="hover:text-blue-600 transition-colors">
+                  Inicio
+                </Link>
+                <Link href="/design-system" className="hover:text-blue-600 transition-colors">
+                  Sistema de Diseño
+                </Link>
+              </div>
+            </div>
+          </nav>
+          
+          <main className="flex-grow">
+            {children}
+          </main>
+        </div>
       </body>
     </html>
   );
