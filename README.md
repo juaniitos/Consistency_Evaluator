@@ -1,37 +1,39 @@
-# Consistency Evaluator
+# ✅ Consistency Evaluator
 
-Una herramienta para evaluar la consistencia de interfaces de usuario con un sistema de diseño definido, utilizando IA.
+Design system consistency checker - analyzes UI components to ensure 
+they follow design system guidelines and brand standards.
 
-## Características
+## 🎯 Purpose
 
-- Análisis de capturas de pantalla de páginas web usando modelos de IA (OpenAI y Anthropic)
-- Evaluación de consistencia con sistema de diseño
-- Comparación con componentes de Figma
-- Generación de reportes detallados
+Automated tool to evaluate component consistency across:
+- Color tokens
+- Typography scales
+- Spacing system
+- Component props
+- Accessibility standards
 
-## Configuración
+## 🛠️ Tech Stack
 
-1. Clona el repositorio
-2. Instala las dependencias: `npm install`
-3. Copia el archivo `.env.example` a `.env.local` y rellena las variables de entorno necesarias:
-   - Claves API para OpenAI y/o Anthropic
-   - Configuración de Figma (API Key y URL del Design System)
-   - Configuración de NextAuth
-
-## Ejecución
-
-```bash
-npm run dev
-```
-
-Abre [http://localhost:3000](http://localhost:3000) con tu navegador para ver la aplicación.
-
-## Tecnologías utilizadas
-
-- Next.js
 - TypeScript
-- OpenAI API
-- Anthropic API (Claude)
-- Figma API
+- Node.js
+- Design Tokens
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🚀 Usage
+
+\```bash
+npm install
+npm run evaluate -- --path ./components
+\```
+
+## 📊 Output Example
+
+\```
+✅ Colors: 98% consistent
+⚠️  Typography: 85% consistent (3 violations)
+✅ Spacing: 100% consistent
+❌ Accessibility: 72% (5 components missing ARIA labels)
+\```
+
+---
+
+*Built as part of Design System work at Banco Guayaquil*
